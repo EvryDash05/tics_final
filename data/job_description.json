@@ -1,0 +1,52 @@
+{
+  "puesto": "Senior Backend Developer",
+  "empresa": "AutoSelect HR - Empresa Demo",
+  "ubicacion": "Lima, Perú (Remoto)",
+  "tipo_contrato": "Tiempo completo",
+  "experiencia_minima_anios": 5,
+  "descripcion": "Buscamos un Senior Backend Developer con experiencia sólida en desarrollo de APIs RESTful, arquitectura de microservicios y despliegue en la nube. El candidato ideal tendrá experiencia liderando equipos técnicos y implementando buenas prácticas de DevOps.",
+  "responsabilidades": [
+    "Diseñar e implementar APIs RESTful escalables y seguras",
+    "Arquitectar soluciones basadas en microservicios",
+    "Liderar equipo de 3-5 desarrolladores backend",
+    "Implementar pipelines CI/CD con Docker y GitHub Actions",
+    "Optimizar consultas de bases de datos y rendimiento de APIs",
+    "Realizar code reviews y mentoría a desarrolladores junior",
+    "Colaborar con equipos de frontend y DevOps"
+  ],
+  "requisitos_tecnicos": {
+    "obligatorios": [
+      "Python",
+      "FastAPI",
+      "Docker",
+      "PostgreSQL",
+      "Git",
+      "APIs RESTful",
+      "Microservicios"
+    ],
+    "deseables": [
+      "AWS",
+      "Kubernetes",
+      "Redis",
+      "Celery",
+      "GraphQL",
+      "TDD",
+      "Pytest",
+      "GitHub Actions"
+    ]
+  },
+  "habilidades_blandas": [
+    "Liderazgo de equipos técnicos",
+    "Comunicación efectiva",
+    "Resolución de problemas complejos",
+    "Trabajo en metodología ágil (Scrum)",
+    "Inglés técnico avanzado"
+  ],
+  "salario_rango": "S/ 8,000 - S/ 12,000 mensuales",
+  "beneficios": [
+    "Seguro médico privado",
+    "Horario flexible",
+    "Presupuesto para capacitaciones",
+    "Home office equipment"
+  ]
+}

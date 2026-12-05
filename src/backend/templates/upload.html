@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card p-4 mb-4">
+            <h2 class="fw-bold text-primary mb-4">📤 Cargar y Analizar CVs</h2>
+
+            <!-- FORMULARIO INDIVIDUAL: sin action, sin method -->
+            <h5 class="text-muted mb-3">Análisis Individual</h5>
+            <form id="form-single">
+                <div class="mb-3">
+                    <label for="file" class="form-label">Selecciona un archivo CV (PDF o DOCX)</label>
+                    <input class="form-control" type="file" id="file" accept=".pdf,.docx" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100" id="btn-single">
+                    <i class="bi bi-robot"></i> Procesar con RPA e IA
+                </button>
+            </form>
+
+            <div id="loading-single" class="text-center my-4" style="display:none;">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="mt-2 text-muted">🤖 RPA extrayendo datos y IA evaluando...</p>
+            </div>
+
+            <div id="result-single" class="mt-4" style="display:none;"></div>
+
+            <hr class="my-4">
+
+            <!-- FORMULARIO BATCH: sin action, sin method -->
+            <h5 class="text-muted mb-3">Análisis por Lote (Carpeta)</h5>
+            <form id="form-batch">
+                <div class="mb-3">
+                    <label for="folder_path" class="form-label">Ruta de la carpeta</label>
+                    <input type="text" class="form-control" id="folder_path" value="data/sample_cvs" required>
+                </div>
+                <button type="submit" class="btn btn-outline-primary w-100" id="btn-batch">
+                    <i class="bi bi-folder2-open"></i> Procesar Carpeta Completa
+                </button>
+            </form>
+
+            <div id="loading-batch" class="text-center my-4" style="display:none;">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="mt-2 text-muted">⚡ Procesando múltiples candidatos...</p>
+            </div>
+
+            <div id="result-batch" class="mt-4" style="display:none;"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+function renderSingleResult(data) {
+    const ev = data.evaluacion;
+    const c = data.candidato;
+    const scoreColor = ev.match_score >= 70 ? 'success' : 'warning';
+    const statusColor = ev.status === 'Entrevista' ? 'success' : 'secondary';
+
+    return `
+        <div class="alert alert-${scoreColor === 'success' ? 'success' : 'warning'}">
+            <h4 class="mb-3">🏆 Resultado de Evaluación</h4>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <strong>Nombre:</strong> ${c.nombre}<br>
+                    <strong>Email:</strong> ${c.email}<br>
+                    <strong>Experiencia:</strong> ${c.experiencia_anios} años<br>
+                    <strong>Puesto:</strong> ${c.ultimo_puesto || 'N/A'}<br>
+                    <strong>Empresa:</strong> ${c.empresa_actual || 'N/A'}
+                </div>
+                <div class="col-md-6 text-end">
+                    <span class="badge bg-${scoreColor} fs-5">Score: ${ev.match_score}/100</span><br>
+                    <span class="badge bg-${statusColor} mt-2">${ev.status}</span>
+                </div>
+            </div>
+            <hr>
+            <h5>📝 Feedback de la IA</h5>
+            <p>${ev.feedback}</p>
+            ${ev.fortalezas && ev.fortalezas.length ? `<h5>💪 Fortalezas</h5><ul>${ev.fortalezas.map(f=>`<li>${f}</li>`).join('')}</ul>` : ''}
+            ${ev.debilidades && ev.debilidades.length ? `<h5>⚠️ Áreas de Mejora</h5><ul>${ev.debilidades.map(d=>`<li>${d}</li>`).join('')}</ul>` : ''}
+            ${ev.recomendaciones && ev.recomendaciones.length ? `<h5>🎯 Recomendaciones</h5><ul>${ev.recomendaciones.map(r=>`<li>${r}</li>`).join('')}</ul>` : ''}
+            <hr>
+            <h5>📧 Correo Generado</h5>
+            <div class="card bg-light p-3">
+                <p><strong>Asunto:</strong> ${ev.email_subject}</p>
+                <pre style="white-space: pre-wrap; font-family: inherit;">${ev.email_body}</pre>
+            </div>
+            <p class="text-muted mt-3">⏱️ Tiempo: ${data.tiempo_procesamiento_segundos}s</p>
+            ${ev.status === 'Rechazo' ? `
+                <button onclick="sendRejection('${c.email}')" class="btn btn-danger ms-2">
+                    📤 Enviar Correo de Rechazo
+                </button>
+            ` : ''}
+            <a href="/" class="btn btn-outline-primary">Ver en Dashboard</a>
+        </div>
+    `;
+}
+
+function renderBatchResult(data) {
+    const rows = data.resultados.map(r => `
+        <tr>
+            <td class="fw-bold">${r.candidato.nombre}</td>
+            <td>${r.candidato.experiencia_anios} años</td>
+            <td>
+                <div class="progress" style="height:22px;">
+                    <div class="progress-bar bg-${r.evaluacion.match_score>=70?'success':'danger'}" style="width:${r.evaluacion.match_score}%">${r.evaluacion.match_score}</div>
+                </div>
+            </td>
+            <td><span class="badge bg-${r.evaluacion.status==='Entrevista'?'success':'secondary'}">${r.evaluacion.status}</span></td>
+        </tr>
+    `).join('');
+
+    return `
+        <div class="alert alert-info">
+            <h4>📊 Resultados del Lote</h4>
+            <div class="row mb-3">
+                <div class="col-md-3"><strong>Procesados:</strong> ${data.total_procesados}</div>
+                <div class="col-md-3"><strong>Entrevista:</strong> ${data.total_entrevista}</div>
+                <div class="col-md-3"><strong>Rechazo:</strong> ${data.total_rechazo}</div>
+                <div class="col-md-3"><strong>Tiempo:</strong> ${data.tiempo_total_segundos}s</div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light"><tr><th>Nombre</th><th>Exp.</th><th>Score</th><th>Estado</th></tr></thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            </div>
+            <a href="/" class="btn btn-primary mt-3">Ver Dashboard Completo</a>
+        </div>
+    `;
+}
+
+document.getElementById('form-single').addEventListener('submit', async (e) => {
+    e.preventDefault();  // ✅ ESTO evita el submit tradicional y el JSON crudo
+    const fileInput = document.getElementById('file');
+    if (!fileInput.files[0]) { alert('Selecciona un archivo'); return; }
+
+    const formData = new FormData();
+    formData.append('file', fileInput.files[0]);
+
+    document.getElementById('btn-single').disabled = true;
+    document.getElementById('loading-single').style.display = 'block';
+    document.getElementById('result-single').style.display = 'none';
+
+    try {
+        const response = await fetch('/api/v1/analyze-cv', { method: 'POST', body: formData });
+        if (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);
+        const data = await response.json();
+        document.getElementById('result-single').innerHTML = renderSingleResult(data);
+        document.getElementById('result-single').style.display = 'block';
+    } catch (error) {
+        document.getElementById('result-single').innerHTML = `<div class="alert alert-danger"><strong>❌ Error:</strong> ${error.message}</div>`;
+        document.getElementById('result-single').style.display = 'block';
+    } finally {
+        document.getElementById('btn-single').disabled = false;
+        document.getElementById('loading-single').style.display = 'none';
+    }
+});
+
+document.getElementById('form-batch').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData();
+    formData.append('folder_path', document.getElementById('folder_path').value);
+
+    document.getElementById('btn-batch').disabled = true;
+    document.getElementById('loading-batch').style.display = 'block';
+    document.getElementById('result-batch').style.display = 'none';
+
+    try {
+        const response = await fetch('/api/v1/analyze-batch', { method: 'POST', body: formData });
+        if (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);
+        const data = await response.json();
+        document.getElementById('result-batch').innerHTML = renderBatchResult(data);
+        document.getElementById('result-batch').style.display = 'block';
+    } catch (error) {
+        document.getElementById('result-batch').innerHTML = `<div class="alert alert-danger"><strong>❌ Error:</strong> ${error.message}</div>`;
+        document.getElementById('result-batch').style.display = 'block';
+    } finally {
+        document.getElementById('btn-batch').disabled = false;
+        document.getElementById('loading-batch').style.display = 'none';
+    }
+});
+
+async function sendRejection(email) {
+    if (!confirm(`¿Estás seguro de enviar el correo de rechazo a ${email}?`)) return;
+    
+    try {
+        const response = await fetch(`/api/v1/candidates/${email}/send-rejection`, {
+            method: 'POST'
+        });
+        const data = await response.json();
+        
+        if (response.ok) {
+            alert(`✅ ${data.message}`);
+        } else {
+            alert(`❌ Error: ${data.detail}`);
+        }
+    } catch (error) {
+        alert(`❌ Error: ${error.message}`);
+    }
+}
+
+</script>
+{% endblock %}

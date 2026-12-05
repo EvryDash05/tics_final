@@ -1,0 +1,18 @@
+﻿Campo,Valor
+nombre_completo,Sebastián Huamán Paredes
+email,sebastian.huaman.paredes@gmail.com
+perfil_profesional,"Ingeniero de Software Senior con 8 años de experiencia en desarrollo backend, ciencia de datos e inteligencia artificial. Especializado en Python, Machine Learning, TensorFlow y despliegue de modelos en AWS. Experiencia liderando proyectos de analítica predictiva y automatización inteligente para el sector retail y financiero."
+empresa,DataTech Analytics
+cargo,Senior ML Engineer
+fecha_inicio_exp,Enero 2018
+fecha_fin_exp,Actualidad
+responsabilidades,Diseño e implementación de modelos de Machine Learning para predicción de churn y recomendación de productos; Desarrollo de pipelines de datos con Apache Airflow y Spark; Despliegue de modelos ML en AWS SageMaker y Lambda; Construcción de APIs REST con FastAPI para servir modelos en producción; Liderazgo técnico de equipo de 4 data scientists; Automatización de reportes con RPA y Python
+universidad,Universidad Nacional Mayor de San Marcos (UNMSM)
+carrera,Ingeniería de Sistemas
+estado_academico,Maestro
+fecha_inicio_edu,Marzo 2013
+fecha_fin_edu,Diciembre 2017
+habilidades_tecnicas,"Python, TensorFlow, PyTorch, Scikit-learn, Pandas, NumPy, FastAPI, Flask, AWS, SageMaker, Lambda, S3, Apache Spark, Airflow, PostgreSQL, MongoDB, Docker, Kubernetes, Git, MLOps, REST APIs, RPA"
+certificados,AWS Certified Machine Learning Specialty; TensorFlow Developer Certificate; Deep Learning Specialization (Coursera - Andrew Ng)
+idiomas,Español: Nativo; Inglés: Avanzado; Portugués: Básico
+anios_experiencia,8

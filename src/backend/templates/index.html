@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold text-primary">📊 Dashboard de Reclutamiento</h2>
+        <p class="text-muted">Métricas en tiempo real del proceso de selección.</p>
+    </div>
+</div>
+
+<!-- Tarjetas de Métricas -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card text-center p-3">
+            <h5 class="text-muted">Total Candidatos</h5>
+            <h2 class="fw-bold text-primary" id="total-candidates">0</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center p-3">
+            <h5 class="text-muted">A Entrevista</h5>
+            <h2 class="fw-bold text-success" id="total-interview">0</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center p-3">
+            <h5 class="text-muted">Rechazados</h5>
+            <h2 class="fw-bold text-danger" id="total-rejected">0</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center p-3">
+            <h5 class="text-muted">Score Promedio</h5>
+            <h2 class="fw-bold text-warning" id="avg-score">0</h2>
+        </div>
+    </div>
+</div>
+
+<!-- Tabla de Candidatos -->
+<div class="card p-4">
+    <h4 class="mb-3">📋 Candidatos Evaluados</h4>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Experiencia</th>
+                    <th>Score</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody id="candidates-table">
+                <!-- Se llena con JavaScript -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // Script simple para consumir la API interna y llenar la tabla (Respuesta en tiempo real)
+    async function loadDashboard() {
+        try {
+            const [statsRes, candidatesRes] = await Promise.all([
+                fetch('/api/v1/statistics'),
+                fetch('/api/v1/candidates')
+            ]);
+            
+            const stats = await statsRes.json();
+            const candidates = await candidatesRes.json();
+
+            // Actualizar métricas
+            document.getElementById('total-candidates').innerText = stats.total_candidatos;
+            document.getElementById('total-interview').innerText = stats.total_entrevista;
+            document.getElementById('total-rejected').innerText = stats.total_rechazo;
+            document.getElementById('avg-score').innerText = stats.score_promedio;
+
+            // Llenar tabla
+            const tbody = document.getElementById('candidates-table');
+            tbody.innerHTML = candidates.map(c => `
+                <tr>
+                    <td class="fw-bold">${c.nombre}</td>
+                    <td>${c.email}</td>
+                    <td>${c.experiencia_anios} años</td>
+                    <td>
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar bg-${c.match_score >= 70 ? 'success' : 'danger'}" 
+                                 role="progressbar" style="width: ${c.match_score}%">
+                                ${c.match_score}
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge bg-${c.status === 'Entrevista' ? 'success' : 'secondary'}">
+                            ${c.status}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        } catch (error) {
+            console.error('Error cargando dashboard:', error);
+        }
+    }
+
+    // Cargar al iniciar
+    loadDashboard();
+</script>
+{% endblock %}

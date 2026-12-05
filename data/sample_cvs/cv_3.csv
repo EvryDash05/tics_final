@@ -1,0 +1,18 @@
+﻿Campo,Valor
+nombre_completo,Diego Fernández Quispe
+email,diego.fernandez.q@hotmail.com
+perfil_profesional,"Desarrollador Full Stack Junior con 1 año de experiencia en desarrollo web moderno. Especializado en el stack MERN (MongoDB, Express, React, Node.js). Experiencia en creación de interfaces responsivas con React y desarrollo de APIs REST con Node.js y Express. Entusiasta del aprendizaje continuo y la aplicación de buenas prácticas de desarrollo."
+empresa,WebStudio Peru
+cargo,Junior Full Stack Developer
+fecha_inicio_exp,Junio 2025
+fecha_fin_exp,Actualidad
+responsabilidades,Desarrollo de interfaces de usuario con React y hooks personalizados; Construcción de APIs REST con Node.js y Express; Integración con bases de datos MongoDB y operaciones CRUD; Implementación de autenticación JWT y manejo de sesiones; Colaboración en sprints ágiles con metodología Scrum
+universidad,Universidad de Lima
+carrera,Ingeniería Informática
+estado_academico,Estudiante (9no ciclo)
+fecha_inicio_edu,Marzo 2022
+fecha_fin_edu,Diciembre 2026
+habilidades_tecnicas,"JavaScript, TypeScript, React, Node.js, Express, MongoDB, MySQL, HTML5, CSS3, Tailwind CSS, Git, GitHub, REST APIs, JWT, Scrum, Figma"
+certificados,JavaScript Moderno con React (Udemy); Node.js: De cero a experto (Udemy)
+idiomas,Español: Nativo; Inglés: Básico
+anios_experiencia,1

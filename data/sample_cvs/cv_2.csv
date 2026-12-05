@@ -1,0 +1,18 @@
+﻿Campo,Valor
+nombre_completo,Valeria Rojas Mendoza
+email,valeria.rojas.dev@gmail.com
+perfil_profesional,"Ingeniera de Software con 6 años de experiencia en desarrollo backend y arquitectura de microservicios. Especializada en Python, Django, Flask y despliegue en AWS. Experiencia liderando equipos técnicos y migrando sistemas monolíticos a arquitecturas basadas en contenedores Docker. Apasionada por la automatización de procesos y la implementación de pipelines CI/CD."
+empresa,TechPeru Solutions
+cargo,Senior Backend Developer
+fecha_inicio_exp,Febrero 2020
+fecha_fin_exp,Actualidad
+responsabilidades,"Liderazgo técnico de equipo de 5 desarrolladores backend; Diseño e implementación de microservicios con Django REST Framework; Migración de infraestructura on-premise a AWS (EC2, S3, RDS, Lambda); Implementación de pipelines CI/CD con GitHub Actions y Docker; Optimización de consultas SQL y reducción de latencia en APIs en 40%; Code reviews y mentoría a desarrolladores junior"
+universidad,Universidad Nacional de Ingeniería (UNI)
+carrera,Ingeniería de Sistemas
+estado_academico,Bachiller
+fecha_inicio_edu,Marzo 2015
+fecha_fin_edu,Diciembre 2019
+habilidades_tecnicas,"Python, Django, Flask, FastAPI, AWS, Docker, Kubernetes, PostgreSQL, Redis, Celery, Git, GitHub Actions, Jenkins, Linux, Bash, Microservicios, APIs RESTful, GraphQL, TDD, Pytest"
+certificados,AWS Certified Developer Associate; Django Advanced Patterns (Udemy); Docker & Kubernetes: The Practical Guide (Udemy)
+idiomas,Español: Nativo; Inglés: Avanzado
+anios_experiencia,6

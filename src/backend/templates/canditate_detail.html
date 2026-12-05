@@ -1,0 +1,93 @@
+<!-- src/backend/templates/candidate_detail.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card p-4">
+            <h2 class="fw-bold text-primary mb-4">📋 Detalle del Candidato</h2>
+            
+            <div id="candidate-info">
+                <div class="text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Cargando...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const email = "{{ email }}";
+    
+    async function loadCandidateDetail() {
+        try {
+            const response = await fetch(`/api/v1/candidates`);
+            const candidates = await response.json();
+            const candidate = candidates.find(c => c.email === email);
+            
+            if (!candidate) {
+                document.getElementById('candidate-info').innerHTML = `
+                    <div class="alert alert-warning">Candidato no encontrado</div>
+                `;
+                return;
+            }
+            
+            document.getElementById('candidate-info').innerHTML = `
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h5 class="text-muted">Información Personal</h5>
+                        <p><strong>Nombre:</strong> ${candidate.nombre}</p>
+                        <p><strong>Email:</strong> ${candidate.email}</p>
+                        <p><strong>Experiencia:</strong> ${candidate.experiencia_anios} años</p>
+                        <p><strong>Último puesto:</strong> ${candidate.ultimo_puesto || 'N/A'}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-muted">Evaluación</h5>
+                        <p><strong>Match Score:</strong> 
+                            <span class="badge bg-${candidate.match_score >= 70 ? 'success' : 'danger'} fs-6">
+                                ${candidate.match_score}/100
+                            </span>
+                        </p>
+                        <p><strong>Estado:</strong> 
+                            <span class="badge bg-${candidate.status === 'Entrevista' ? 'success' : 'secondary'}">
+                                ${candidate.status}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <h5 class="text-muted">Feedback de la IA</h5>
+                <div class="alert alert-info">${candidate.feedback}</div>
+                
+                <h5 class="text-muted">Fortalezas</h5>
+                <ul class="list-group mb-3">
+                    ${candidate.fortalezas.map(f => `<li class="list-group-item">✅ ${f}</li>`).join('')}
+                </ul>
+                
+                <h5 class="text-muted">Áreas de Mejora</h5>
+                <ul class="list-group mb-3">
+                    ${candidate.debilidades.map(d => `<li class="list-group-item">⚠️ ${d}</li>`).join('')}
+                </ul>
+                
+                <h5 class="text-muted">Correo Generado</h5>
+                <div class="card bg-light p-3">
+                    <p><strong>Asunto:</strong> ${candidate.email_subject}</p>
+                    <p><strong>Cuerpo:</strong></p>
+                    <pre style="white-space: pre-wrap;">${candidate.email_body}</pre>
+                </div>
+            `;
+        } catch (error) {
+            console.error('Error cargando detalle:', error);
+            document.getElementById('candidate-info').innerHTML = `
+                <div class="alert alert-danger">Error al cargar los datos</div>
+            `;
+        }
+    }
+    
+    loadCandidateDetail();
+</script>
+{% endblock %}

@@ -1,0 +1,18 @@
+﻿Campo,Valor
+nombre_completo,Camila Torres Álvarez
+email,camila.torres.alvarez@gmail.com
+perfil_profesional,"Ingeniera de Software con 3 años de experiencia en desarrollo de aplicaciones empresariales con Java y Spring Boot. Especializada en arquitectura en capas, patrones de diseño y desarrollo frontend con Angular. Experiencia en el sector bancario implementando sistemas de gestión de préstamos y validación de transacciones financieras."
+empresa,Banco Digital del Perú
+cargo,Software Developer
+fecha_inicio_exp,Agosto 2023
+fecha_fin_exp,Actualidad
+responsabilidades,"Desarrollo de microservicios con Spring Boot y Spring Security; Implementación de APIs REST para sistema de gestión de préstamos bancarios; Desarrollo de interfaces con Angular 15+ y RxJS; Diseño de base de datos relacional en MySQL y optimización de consultas; Integración con servicios externos (pasarelas de pago, validación de identidad); Pruebas unitarias con JUnit y Mockito"
+universidad,Pontificia Universidad Católica del Perú (PUCP)
+carrera,Ingeniería de Sistemas
+estado_academico,Bachiller
+fecha_inicio_edu,Marzo 2018
+fecha_fin_edu,Julio 2023
+habilidades_tecnicas,"Java, Spring Boot, Spring Security, Angular, TypeScript, MySQL, PostgreSQL, Hibernate, JPA, Maven, Git, GitLab, JUnit, Mockito, REST APIs, SOAP, Microservicios, UML, Scrum"
+certificados,Spring Boot & Frameworks (Udemy); Angular - The Complete Guide (Udemy); Java Programming Masterclass (Udemy)
+idiomas,Español: Nativo; Inglés: Intermedio
+anios_experiencia,3
